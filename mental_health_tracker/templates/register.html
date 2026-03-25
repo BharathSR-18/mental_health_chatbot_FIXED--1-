@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MindSync — Sign Up</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background-image:url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1400&q=80');background-size:cover;background-position:center;}
+body::after{content:'';position:fixed;inset:0;z-index:1;background:rgba(10,10,30,0.58);}
+.page{position:relative;z-index:2;width:100%;max-width:400px;}
+.hdr{text-align:center;color:#fff;margin-bottom:22px;}
+.hdr-logo{font-size:2.8rem;margin-bottom:6px;}
+.hdr-name{font-size:1.55rem;font-weight:800;margin-bottom:4px;}
+.hdr-sub{font-size:.88rem;opacity:.78;}
+.card{background:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 22px 56px rgba(0,0,0,.32);}
+.card h2{font-size:1.15rem;font-weight:800;color:#1a1a2e;text-align:center;margin-bottom:20px;}
+label{display:block;font-size:.7rem;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
+input[type="text"],input[type="password"],input[type="email"]{width:100%;padding:13px 15px;margin-bottom:16px;border:1.5px solid #e4e4f0;border-radius:12px;font-size:.9rem;font-family:inherit;background:#f8f8fc;color:#222;outline:none;transition:border .22s,box-shadow .22s;}
+input:focus{border-color:#667eea;background:#fff;box-shadow:0 0 0 4px rgba(102,126,234,.1);}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#667eea,#a855f7);color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:box-shadow .22s,transform .15s;}
+.btn:hover{box-shadow:0 10px 26px rgba(102,126,234,.4);transform:translateY(-1px);}
+.footer{text-align:center;margin-top:16px;font-size:.84rem;color:#888;}
+.footer a{color:#667eea;font-weight:600;text-decoration:none;}
+.footer a:hover{text-decoration:underline;}
+.alert{padding:10px 14px;border-radius:10px;font-size:.83rem;margin-bottom:13px;}
+.alert-danger{background:#fdecea;color:#c0392b;border:1px solid #f5c6c6;}
+.alert-success{background:#d4edda;color:#155724;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hdr"><div class="hdr-logo">🧠</div><div class="hdr-name">MindSync</div><div class="hdr-sub">Your AI mental health companion</div></div>
+  <div class="card">
+    <h2>Create your account ✨</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    <form action="/register" method="post">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Choose a username" required/>
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required/>
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Create a password" required/>
+      <button type="submit" class="btn">Create Account →</button>
+    </form>
+    <div class="footer">Already have an account? <a href="/login">Log in</a></div>
+  </div>
+</div>
+</body>
+</html>
